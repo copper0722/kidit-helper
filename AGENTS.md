@@ -1,15 +1,50 @@
-# KiDit Helper Agent Card
+---
+summary: Public nurse-first KiDit bookmarklet and static installation site.
+owner: copper
+---
 
-Scope: public, nurse-first KiDit bookmarklet and its static installation site.
+# kidit-helper
+
+A self-contained browser bookmarklet that enhances the native KiDit transfer-hospital selector.
+This repository is independent community software, not an official KiDit or Taiwan Society of
+Nephrology product.
+
+## Authority and scope
 
 - `src/bookmarklet.js` is the sole source of runtime behavior.
-- The tool must remain self-contained: no remote code, telemetry, persistence, cookies, or automatic form submission.
-- Fail closed unless the exact KiDit host, numeric `/Start/Edit/<id>` path, and `/Start/SaveDeleteCancel` form action match.
-- v0.1 enhances only the native `TurnHospital` select; defer every additional field until nurse feedback.
-- The transfer flow may start at No or with no county selected: remain active across dynamic control insertion, disable search until options load, and never treat that valid empty state as schema drift.
-- The primary installer is the direct draggable `javascript:` link on GitHub Pages; accept Chrome's default globe favicon instead of adding download/import steps.
-- Preserve native controls, exact option values, blank semantics, KiDit change events, and manual save.
-- Never add patient data, KiDit credentials, session material, or clinical screenshots to this repository or its issues.
-- Version all first-stage releases as `0.x`; keep source, package, installation page, and release tag identical.
-- Run `npm test` before every release and commit generated `docs/` artifacts.
+- `scripts/build.mjs` produces the committed `docs/` and `dist/` artifacts.
+- `package.json` owns the package version and executable test commands.
+- The supported behavior is limited to the native `TurnHospital` selector on the exact governed
+  KiDit edit form. Any scope expansion requires separate owner approval and evidence.
+- Preserve native controls, exact option values, blank semantics, KiDit change events, and
+  manual save.
+- Fail closed unless the expected host, numeric edit path, form action, and target control match.
+- A valid empty or dynamically inserted selector is not schema drift; remain inactive until its
+  native options are available.
+
+## Privacy and safety
+
+- No remote code, network calls, telemetry, persistence, cookies, or automatic form submission.
+- Never add patient data, credentials, session material, identifiers, or clinical screenshots to
+  the repository, issues, fixtures, or tests.
+- Public issue examples use synthetic data only. Private vulnerability reports follow
+  `SECURITY.md`.
 - User-facing text is Traditional Chinese; code and machine-facing instructions are English.
+
+## Read route
+
+- User installation and behavior: `README.md`.
+- Privacy promises: `PRIVACY.md`.
+- Vulnerability reporting and supported safety behavior: `SECURITY.md`.
+- Runtime implementation: `src/bookmarklet.js`.
+- Build contract: `scripts/build.mjs` and `site/`.
+- Static acceptance: `tests/static.test.mjs`.
+
+## Verification and release
+
+1. Run `npm test`.
+2. Require a clean generated-artifact diff for `docs/` and `dist/`.
+3. Validate changed behavior without real patient data before release.
+4. Keep source, package version, generated installation surfaces, and release tag consistent.
+5. Verify the public installation surface after an authorized release; a repository test alone
+   is not deployment proof.
